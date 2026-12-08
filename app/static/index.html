@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Infrastructure Monitor</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header><div class="brand"><div class="cloud">☁</div><div><h1>CloudScope</h1><p>AWS Infrastructure Monitoring</p></div></div>
+<div class="head-actions"><span id="mode" class="mode">DEMO MODE</span><button id="refresh">Refresh data</button></div></header>
+<main>
+<section class="intro"><div><h2>Infrastructure overview</h2><p>Monitor compute resources, storage inventory and CloudWatch alarms.</p></div><div class="meta"><span id="region">Region: —</span><span id="checked">Last checked: —</span></div></section>
+<div id="warnings" class="warnings hidden"></div>
+<section class="metrics">
+<article><span>EC2 instances</span><strong id="ec2-total">—</strong><small id="ec2-running">— running</small></article>
+<article><span>S3 buckets</span><strong id="s3-total">—</strong><small>Visible in selected account</small></article>
+<article><span>Alarms in ALARM</span><strong id="alarm-count">—</strong><small id="alarm-ok">— OK</small></article>
+<article><span>Stopped instances</span><strong id="ec2-stopped">—</strong><small>Review if unexpected</small></article>
+</section>
+<section class="grid">
+<article class="panel"><div class="panel-head"><div><h3>EC2 instances</h3><p>Instance state and type</p></div><span class="count" id="instance-count">0</span></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Instance ID</th><th>Type</th><th>State</th></tr></thead><tbody id="instances"></tbody></table></div></article>
+<article class="panel chart-panel"><div><h3>Instance state</h3><p>Running vs stopped</p></div><div class="chart-box"><canvas id="instance-chart"></canvas></div></article>
+<article class="panel"><div class="panel-head"><div><h3>S3 buckets</h3><p>Bucket inventory (names only)</p></div><span class="count" id="bucket-count">0</span></div>
+<div id="buckets" class="bucket-list"></div></article>
+<article class="panel"><div class="panel-head"><div><h3>CloudWatch alarms</h3><p>Current alarm states</p></div><span class="count" id="alarm-total">0</span></div>
+<div id="alarms" class="alarm-list"></div></article>
+</section>
+<footer>Read-only inventory dashboard · Use least-privilege AWS permissions · Verify account and region before interpreting results.</footer>
+</main>
+<script src="/static/app.js"></script>
+</body></html>

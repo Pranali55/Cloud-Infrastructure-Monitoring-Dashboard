@@ -1,0 +1,8 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      AWS_REGION: ap-south-1
+      DEMO_MODE: "true"
